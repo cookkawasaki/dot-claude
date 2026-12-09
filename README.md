@@ -2,6 +2,7 @@
 
 Claude Code に任せたコードを、**全部読まずに自分で説明できる**ようになるための設定です。
 コードを書いた AI とは別のセッションの AI が「試験官」になり、あなたの理解を採点します。
+機能1つの業務の流れを、記事のように解説してもらうこともできます（[業務を理解する](#業務を理解する)）。
 
 作成・管理：[cookkawasaki](https://github.com/cookkawasaki)
 
@@ -77,6 +78,28 @@ flowchart LR
 
 試験官セッションは Opus 5.5 以上で使ってください。差分を読んで問いを作る返事は、スキルの設定で自動的に medium になります。会社のアカウントなどで選べない場合は、使える中で一番強いモデルにします。
 
+## 業務を理解する
+
+機能1つの業務の流れを知りたいときに、作業中のリポジトリで「この機能の業務の流れを解説して」と頼みます。PR とは関係なく、いつでも使えます。
+
+- 誰が・何をして・何が起きたかを、出来事を過去形で並べた図（Mermaid）にして、記事として返します。見出しは、背景・登場人物・流れ・失敗したとき・要確認です
+- コードに書かれていない業務上の理由は作らず、「要確認」として、業務の決まりを決める人（受託なら先方、自社なら PM）に聞く問いの形で出します
+- 記事と図は、作業中のリポジトリにも dot-claude にも書かず、手元の `~/notes/<リポジトリ名>/<機能名>/` に `article.md` と `view.html`（図をブラウザで開くファイル）として置きます。Cloud では保存せず、返事の中にだけ出します
+
+例（架空のネットショップ）：
+
+```mermaid
+flowchart LR
+    U["購入者"]:::actor --> C["注文を確定する"]:::command --> E1["注文が確定した"]:::event
+    E1 --> P["決済サービス"]:::external
+    P --> E2["支払いが済んだ"]:::event
+    P -- "失敗" --> E3["支払いが失敗した"]:::event
+    classDef actor fill:#fff3bf,stroke:#b08800
+    classDef command fill:#d0ebff,stroke:#1971c2
+    classDef event fill:#ffd8a8,stroke:#e8590c
+    classDef external fill:#e5dbff,stroke:#6741d9
+```
+
 ## 入れると何が変わるか
 
 - コードを書く前に、やること・触るファイル・確認したいことを3行で示して止まります。「OK」と返せば始めます
@@ -99,7 +122,7 @@ flowchart LR
 | fork した人 | 自分のコピーのページで Sync fork → `cd ~/dot-claude && git pull` | Sync fork → Setup script の `REF` を新しい SHA に書き換える |
 | 元のリポジトリの持ち主 | `cd ~/dot-claude && git pull` | `REF` を新しい SHA に書き換える |
 
-Windows で、ファイルをコピーして入れた人は、`git pull` の後にコピーをやり直してください。詳しくは [docs/install.md](docs/install.md)。何が変わったかは [CHANGES.md](CHANGES.md) にあります。
+Windows で、ファイルをコピーして入れた人は、`git pull` の後にコピーをやり直してください。スキルが増えたときは、`git pull` や `REF` の書き換えだけでは入りません。CHANGES.md のその日の「入れ方」を行ってください。詳しくは [docs/install.md](docs/install.md)。何が変わったかは [CHANGES.md](CHANGES.md) にあります。
 
 ## 中身
 
@@ -107,6 +130,7 @@ Windows で、ファイルをコピーして入れた人は、`git pull` の後�
 |---|---|
 | [`CLAUDE.md`](CLAUDE.md) | コードを書かせる側のルール。内容は上の「入れると何が変わるか」のとおり |
 | [`skills/comprehension-review/SKILL.md`](skills/comprehension-review/SKILL.md) | 試験官スキルの手順書。対象の判定、問いの作り方、答え合わせの詳細 |
+| [`skills/domain-map/SKILL.md`](skills/domain-map/SKILL.md) | 業務理解スキルの手順書。範囲の決め方、図の書き方、記事の置き場所 |
 | [`setup/cloud-setup.sh`](setup/cloud-setup.sh) | Cloud で使う人向けのセットアップスクリプト |
 | [`CHANGES.md`](CHANGES.md) | 変更の記録。更新するか判断するときに読む |
 | [`docs/install.md`](docs/install.md) | 入れ方の詳しい手順（fork・A・B・確認・更新） |
@@ -135,6 +159,8 @@ Windows で、ファイルをコピーして入れた人は、`git pull` の後�
 | CLAUDE.md | Claude Code がセッションの最初に毎回読む指示書。`~/.claude/` に置くと、すべてのプロジェクトに効く |
 | スキル | 特定の頼みごとをしたときだけ読み込まれる手順書 |
 | 試験官 | 理解度レビューのスキルを使う、コードを書いたのとは別のセッション |
+| 出来事（イベント） | 業務の中で起きたことを過去形で書いたもの。「注文が確定した」など。業務理解の図の中心になる |
+| 要確認 | コードからは理由が分からず、業務の決まりを決める人に聞く必要がある点 |
 | アサーション | テストの中で「こうなるはず」を確かめる行（`assert` や `expect` など） |
 
 ## 質問・改善案
