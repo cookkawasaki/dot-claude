@@ -33,4 +33,4 @@
 - デフォルトブランチ（main など）への push
 
 ## 理解度レビュー
-「理解度レビュー」「PR前の確認」「説明を採点して」などと頼まれたら、comprehension-review スキルに従う。スキルが読み込まれていない場合は `~/.claude/skills/comprehension-review/SKILL.md` を読んで、その手順に従う。
+「理解度レビュー」「PR前の確認」などと頼まれたら、comprehension-review スキルに従う。スキルが読み込まれていない場合は `~/.claude/skills/comprehension-review/SKILL.md` を読んで、その手順に従う。
