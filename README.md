@@ -91,7 +91,7 @@ Windows で、ファイルをコピーして入れた人は、`git pull` の後�
 | ファイル | 役割 |
 |---|---|
 | [`CLAUDE.md`](CLAUDE.md) | コードを書かせる側のルール。内容は上の「入れると何が変わるか」のとおり |
-| [`skills/comprehension-review/SKILL.md`](skills/comprehension-review/SKILL.md) | 試験官スキルの手順書。対象の判定、3問の作り方、答え合わせの詳細 |
+| [`skills/comprehension-review/SKILL.md`](skills/comprehension-review/SKILL.md) | 試験官スキルの手順書。対象の判定、問いの作り方、答え合わせの詳細 |
 | [`setup/cloud-setup.sh`](setup/cloud-setup.sh) | Cloud で使う人向けのセットアップスクリプト |
 | [`CHANGES.md`](CHANGES.md) | 変更の記録。更新するか判断するときに読む |
 | [`docs/install.md`](docs/install.md) | 入れ方の詳しい手順（fork・A・B・確認・更新） |
