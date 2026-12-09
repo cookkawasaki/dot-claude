@@ -57,6 +57,7 @@ cookkawasaki/dot-claude   ← 元のリポジトリ
    git clone https://github.com/<あなたのユーザー名>/dot-claude ~/dot-claude
    mkdir -p ~/.claude/skills
    ln -s ~/dot-claude/skills/comprehension-review ~/.claude/skills/comprehension-review
+   ln -s ~/dot-claude/skills/domain-map ~/.claude/skills/domain-map
    ```
 
    `ln -s` はファイルのショートカットを作るコマンドです。元の `~/dot-claude` を更新すれば、そのまま反映されます。
@@ -78,17 +79,19 @@ cookkawasaki/dot-claude   ← 元のリポジトリ
 
 1. `git clone https://github.com/<あなたのユーザー名>/dot-claude` で、好きな場所に取ってきます
 2. `CLAUDE.md` を `%USERPROFILE%\.claude\CLAUDE.md` にコピーします。既にある場合は上書きせず、中身を末尾に貼り足します
-3. `skills\comprehension-review` フォルダを `%USERPROFILE%\.claude\skills\` の下にコピーします
+3. `skills\comprehension-review` と `skills\domain-map` の2つのフォルダを `%USERPROFILE%\.claude\skills\` の下にコピーします
 
 ### 入ったかの確認
 
 1. Claude Code で新しいセッションを始め、`/context` と入力します（そのセッションが読み込んだファイルの一覧が出ます）。Memory files の欄に `~/.claude/CLAUDE.md` が出ていれば、ルールは入っています。出ない場合は、`~/.claude/CLAUDE.md` が本当にあるか確かめてください
 2. 「理解度レビューをして」と頼みます。「レビュー対象」で始まる選択式の問いか、「問いにできる挙動の変更なし」の1行が出れば、試験官スキルも入っています。どちらでもない返事の場合は、`~/.claude/skills/comprehension-review/SKILL.md` があるか確かめてください
+3. 作業中のリポジトリで「この機能の業務の流れを解説して」と頼みます。解説する機能の候補か、記事の見出し（背景・登場人物・流れ…）が出れば、業務理解スキルも入っています。出ない場合は、`~/.claude/skills/domain-map/SKILL.md` があるか確かめてください
 
 ### 更新するとき
 
 - Mac・Linux：自分のコピーのページで Sync fork を押した後、`cd ~/dot-claude && git pull`
 - Windows：自分のコピーのページで Sync fork を押し、`git pull` した後、手順2・3のコピーをやり直す
+- スキルが増えたとき：`git pull` だけでは入りません。Mac・Linux は手順2の `ln -s` のうち、まだ無い行を実行します。Windows は増えたフォルダもコピーします。何が増えたかは [CHANGES.md](../CHANGES.md) に書きます
 
 ## B. Cloud で動かす場合
 
@@ -109,15 +112,18 @@ Cloud のセッションは毎回まっさらなサーバーで始まり、自�
 
 Sync fork を押した後、`REF` を新しいコミットの SHA に書き換えて保存します。スクリプトが変わると環境が作り直され、新しい中身が入ります。
 
+スキルが増えたときは、`REF` だけでは入りません。[`setup/cloud-setup.sh`](../setup/cloud-setup.sh) の新しい中身を貼り直し、`REPO` と `REF` をもう一度書き換えてください。
+
 ## 外すとき
 
-- 自分の PC（Mac・Linux）：次の2つのリンクを消します。リンクを消すだけなので、`~/dot-claude` の中身は消えません。
+- 自分の PC（Mac・Linux）：次の3つのリンクを消します。リンクを消すだけなので、`~/dot-claude` の中身は消えません。
 
   ```bash
   rm ~/.claude/skills/comprehension-review
+  rm ~/.claude/skills/domain-map
   rm ~/.claude/CLAUDE.md
   ```
 
   既にあった `CLAUDE.md` に `@~/dot-claude/CLAUDE.md` の1行を足した人は、`rm ~/.claude/CLAUDE.md` はせず、その1行だけを消してください。
-- Windows：コピーした `skills\comprehension-review` フォルダと、`CLAUDE.md` に貼り足した部分を消します。
+- Windows：コピーした `skills\comprehension-review` と `skills\domain-map` のフォルダと、`CLAUDE.md` に貼り足した部分を消します。
 - Cloud：自分の環境の Setup script から、貼った中身を消します。

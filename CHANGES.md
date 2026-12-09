@@ -2,6 +2,21 @@
 
 新しい更新を上に書きます。「入れ直すファイル」に `CLAUDE.md` か `SKILL.md` があるときは、Cloud の人は Setup script の `REF` を書き換え、Windows でコピーして入れた人はコピーし直してください。更新のしかたは [README の「更新するとき」](README.md#更新するとき) を見てください。
 
+## 2026-12-10
+
+### 追加
+- 業務理解のスキル（domain-map）を足した。「この機能の業務の流れを解説して」と頼むと、機能1つの業務の流れを、出来事を並べた Mermaid の図と記事で返す。コードに無い業務の理由は「要確認」として聞く問いにする
+- 記事と図は、作業中のリポジトリにも dot-claude にも書かず、手元の `~/notes/` に置く。Cloud では返事の中にだけ出す
+
+### 入れ方
+スキルが増えたので、`git pull` や `REF` の書き換えだけでは入りません。
+
+- Mac・Linux：`ln -s ~/dot-claude/skills/domain-map ~/.claude/skills/domain-map`
+- Windows：`skills\domain-map` フォルダを `%USERPROFILE%\.claude\skills\` の下にコピー
+- Cloud：`setup/cloud-setup.sh` の新しい中身を Setup script に貼り直し、`REPO` と `REF` を書き換える
+
+入れ直すファイル：skills/domain-map/SKILL.md（新規）、setup/cloud-setup.sh
+
 ## 2026-12-09（2）
 
 ### 変更
