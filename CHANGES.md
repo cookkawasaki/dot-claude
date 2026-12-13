@@ -2,6 +2,22 @@
 
 新しい更新を上に書きます。「入れ直すファイル」に `CLAUDE.md` か `SKILL.md` があるときは、Cloud の人は Setup script の `REF` を書き換え、Windows でコピーして入れた人はコピーし直してください。更新のしかたは [README の「更新するとき」](README.md#更新するとき) を見てください。
 
+## 2026-12-14
+
+### 追加
+- セッションの区切りと引き継ぎの決まりを足した。CLAUDE.md には「新しいセッションは STATUS.md を最初に読む」「書くのは親だけ、子は results/ にだけ」「区切りは handover スキルに従う」の3行だけを置き、区切りの条件と手順は引き継ぎのスキル（handover）に置いた
+- 区切りの条件は、検証の段階が変わる、同じ修正を2回して直らない、前の決定と食い違いそう、長時間続いている、の4つ。知らせるときは STATUS.md を書いてから続け方を選択式で聞き、再開用の一文をコードブロックで出す。帰る前などは自分で「/handover」と打つ
+- STATUS.md は `~/notes/<リポジトリ名>/<チケット>/` に置く（worktree が分かれても親と子が同じ場所を読めるように、リポジトリの外にした）。リポジトリの外の作業は作業フォルダの README.md の「## 引き継ぎ」に書き、Cloud では返事の中に出す
+
+### 入れ方
+スキルが増えたので、`git pull` や `REF` の書き換えだけでは入りません。
+
+- Mac・Linux：`ln -s ~/dot-claude/skills/handover ~/.claude/skills/handover`
+- Windows：`skills\handover` フォルダを `%USERPROFILE%\.claude\skills\` の下にコピーし、`CLAUDE.md` もコピーし直す
+- Cloud：`setup/cloud-setup.sh` の新しい中身を Setup script に貼り直し、`REPO` と `REF` を書き換える
+
+入れ直すファイル：CLAUDE.md、skills/handover/SKILL.md（新規）、setup/cloud-setup.sh
+
 ## 2026-12-13
 
 ### 追加
