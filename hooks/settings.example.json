@@ -1,0 +1,23 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "node ~/dot-claude/hooks/statusline.mjs"
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node ~/dot-claude/hooks/session-check.mjs", "timeout": 10 }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "resume|compact",
+        "hooks": [
+          { "type": "command", "command": "node ~/dot-claude/hooks/session-start.mjs", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
