@@ -5,6 +5,8 @@
 ## 2026-12-14
 
 ### 追加
+- 区切りの条件を CLAUDE.md にも書いた（スキルの説明文にしか無く、作業中に提案が来にくかったため）。「別のテーマに移る」を条件に足した
+- 区切りのフックを `hooks/` に足した（任意）。会話が15万・30万トークンを超えたとき、画像が10枚以上になったときに1行差し込み、区切りの提案を促す。時間の空いた大きな会話の再開では読み直しの目安を知らせ、自動の要約の後は STATUS.md を読み直させる。ステータスラインに会話の量も出る
 - 「実装の前」に、方針が分かれるときは計画を2〜3案にし、サブエージェント1つに全案の弱点を比べさせてから推す案を示す決まりを足した。各案は1行にとどめ、細かい計画は選んだ案だけで作る
 - セッションの区切りと引き継ぎの決まりを足した。CLAUDE.md には「新しいセッションは STATUS.md を最初に読む」「書くのは親だけ、子は results/ にだけ」「区切りは handover スキルに従う」の3行だけを置き、区切りの条件と手順は引き継ぎのスキル（handover）に置いた
 - 区切りの条件は、検証の段階が変わる、同じ修正を2回して直らない、前の決定と食い違いそう、長時間続いている、の4つ。知らせるときは STATUS.md を書いてから続け方を選択式で聞き、再開用の一文をコードブロックで出す。帰る前などは自分で「/handover」と打つ
@@ -16,6 +18,7 @@
 - Mac・Linux：`ln -s ~/dot-claude/skills/handover ~/.claude/skills/handover`
 - Windows：`skills\handover` フォルダを `%USERPROFILE%\.claude\skills\` の下にコピーし、`CLAUDE.md` もコピーし直す
 - Cloud：`setup/cloud-setup.sh` の新しい中身を Setup script に貼り直し、`REPO` と `REF` を書き換える
+- 区切りのフック（任意）：[docs/install.md の「区切りのフック」](docs/install.md#区切りのフック任意) のとおり `settings.json` に足す。Mac は `git pull` 済みなら追加の `ln -s` は要らない。Windows も clone した場所を直接指すので、フックのコピーは要らない
 
 入れ直すファイル：CLAUDE.md、skills/handover/SKILL.md（新規）、setup/cloud-setup.sh
 

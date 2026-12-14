@@ -82,6 +82,23 @@ cookkawasaki/dot-claude   ← 元のリポジトリ
 2. `CLAUDE.md` を `%USERPROFILE%\.claude\CLAUDE.md` にコピーします。既にある場合は上書きせず、中身を末尾に貼り足します
 3. `skills\comprehension-review`、`skills\domain-map`、`skills\handover` の3つのフォルダを `%USERPROFILE%\.claude\skills\` の下にコピーします
 
+### 区切りのフック（任意）
+
+会話の量と画像の数を数え、区切りの提案を促すフックです。Node.js 18 以上が要ります（`node --version` で確かめる）。Cloud には入れません。
+
+1. `~/.claude/settings.json`（Windows では `%USERPROFILE%\.claude\settings.json`）を開き、[`hooks/settings.example.json`](../hooks/settings.example.json) の `statusLine` と `hooks` を足します。既に同じ名前の項目があれば、上書きせず中に足します
+2. Windows では、`~/dot-claude` の所を clone した場所に書き換えます。区切りは `/` にします（例：`node C:/Users/<ユーザー名>/dot-claude/hooks/session-check.mjs`）
+3. 既に自分のステータスラインを使っている人は、`statusLine` は足さなくても動きます。そのときは会話の記録から量を数えます
+
+入れると次のようになります。
+
+- 画面の下に、会話の量（`[Opus] 160k 16%` など）が出ます
+- 会話が15万・30万トークンを超えたとき、画像が10枚以上になったときに、Claude が区切りを提案します。同じ理由では1回だけです
+- 時間が空いた10万トークン以上の会話を `/resume` で開くと、読み直しの目安の金額と、新しいセッションの方が安いことが出ます
+- 自動の要約（compact）の後、Claude が STATUS.md を読み直します
+
+会社のアカウントでは、管理者の設定で自分のフックが動かないことがあります。そのときも CLAUDE.md の区切りの決まりは効きます。
+
 ### 入ったかの確認
 
 1. Claude Code で新しいセッションを始め、`/context` と入力します（そのセッションが読み込んだファイルの一覧が出ます）。Memory files の欄に `~/.claude/CLAUDE.md` が出ていれば、ルールは入っています。出ない場合は、`~/.claude/CLAUDE.md` が本当にあるか確かめてください
@@ -91,7 +108,7 @@ cookkawasaki/dot-claude   ← 元のリポジトリ
 
 ### 更新するとき
 
-- Mac・Linux：自分のコピーのページで Sync fork を押した後、`cd ~/dot-claude && git pull`
+- Mac・Linux：自分のコピーのページで Sync fork を押した後、`cd ~/dot-claude && git pull`（フックも `~/dot-claude` を直接動かすので、これで新しくなる）
 - Windows：自分のコピーのページで Sync fork を押し、`git pull` した後、手順2・3のコピーをやり直す
 - スキルが増えたとき：`git pull` だけでは入りません。Mac・Linux は手順2の `ln -s` のうち、まだ無い行を実行します。Windows は増えたフォルダもコピーします。何が増えたかは [CHANGES.md](../CHANGES.md) に書きます
 
