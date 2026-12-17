@@ -59,6 +59,8 @@ cookkawasaki/dot-claude   ← 元のリポジトリ
    ln -s ~/dot-claude/skills/comprehension-review ~/.claude/skills/comprehension-review
    ln -s ~/dot-claude/skills/domain-map ~/.claude/skills/domain-map
    ln -s ~/dot-claude/skills/handover ~/.claude/skills/handover
+   mkdir -p ~/.claude/agents
+   ln -s ~/dot-claude/agents/implementer.md ~/.claude/agents/implementer.md
    ```
 
    `ln -s` はファイルのショートカットを作るコマンドです。元の `~/dot-claude` を更新すれば、そのまま反映されます。
@@ -81,6 +83,24 @@ cookkawasaki/dot-claude   ← 元のリポジトリ
 1. `git clone https://github.com/<あなたのユーザー名>/dot-claude` で、好きな場所に取ってきます
 2. `CLAUDE.md` を `%USERPROFILE%\.claude\CLAUDE.md` にコピーします。既にある場合は上書きせず、中身を末尾に貼り足します
 3. `skills\comprehension-review`、`skills\domain-map`、`skills\handover` の3つのフォルダを `%USERPROFILE%\.claude\skills\` の下にコピーします
+4. `agents\implementer.md` を `%USERPROFILE%\.claude\agents\` の下にコピーします（`agents` フォルダが無ければ作る）
+
+### 実装役のサブエージェント
+
+`agents/implementer.md` は、計画に OK が出た実装を Sonnet に任せるサブエージェントです。相談と計画はメインのモデル（Opus など）のまま続け、ファイルを読んでテストを回す実装だけを Sonnet に回して、使用量を抑えます。`opusplan` と違い、実装の後もメインのモデルのまま相談を続けられます。
+
+- 会社のアカウントで、管理者が使えるモデルを絞っている（`availableModels`）と、Sonnet が許されていなければエラーにならずにメインのモデルで動きます。管理者がサブエージェントのモデルを固定している（`CLAUDE_CODE_SUBAGENT_MODEL_FORCE`）ときも、`model: sonnet` は無視されます
+- そのため、入れた後に一度実装を任せ、`/tasks` で implementer が Sonnet で動いているかを確かめてください
+- 節約になっているかは、任せた日と任せなかった日の `/usage` を比べて確かめます
+
+### 調べ役を Haiku にする（任意）
+
+組み込みの調べ役（Explore）は、サブスクリプションでは Opus で動きます。`agents/Explore.md` を置くと、同じ名前で上書きして Haiku で動かせます。ファイルを探す・読む調べものが安くなる代わりに、込み入った調査では質が落ちることがあります（そのときはメインの Claude が Sonnet を指定して呼ぶよう、CLAUDE.md に書いてあります）。
+
+- Mac・Linux：`ln -s ~/dot-claude/agents/Explore.md ~/.claude/agents/Explore.md`
+- Windows：`agents\Explore.md` を `%USERPROFILE%\.claude\agents\` の下にコピーします
+- Claude Code v2.1.271 以降が要ります（それより古いと、CLAUDE.md を読み込まないための `omitClaudeMd` が効きません）
+- やめるときは、このファイルを消せば組み込みの Explore に戻ります
 
 ### 区切りのフック（任意）
 
@@ -105,6 +125,7 @@ cookkawasaki/dot-claude   ← 元のリポジトリ
 2. 「理解度レビューをして」と頼みます。「レビュー対象」で始まる選択式の問いか、「問いにできる挙動の変更なし」の1行が出れば、試験官スキルも入っています。どちらでもない返事の場合は、`~/.claude/skills/comprehension-review/SKILL.md` があるか確かめてください
 3. 作業中のリポジトリで「この機能の業務の流れを解説して」と頼みます。解説する機能の候補か、記事の見出し（背景・登場人物・流れ…）が出れば、業務理解スキルも入っています。出ない場合は、`~/.claude/skills/domain-map/SKILL.md` があるか確かめてください
 4. 「/handover」と打ちます。引き継ぎを書く場所（`~/notes/...` か作業フォルダの README.md）と再開用の一文が出れば、引き継ぎのスキルも入っています。出ない場合は、`~/.claude/skills/handover/SKILL.md` があるか確かめてください
+5. 小さな実装の計画に OK を出した後、`/tasks` を開きます。implementer が Sonnet で動いていれば、実装役も入っています。出ない場合は、`~/.claude/agents/implementer.md` があるか確かめてください
 
 ### 更新するとき
 
@@ -135,15 +156,16 @@ Sync fork を押した後、`REF` を新しいコミットの SHA に書き換�
 
 ## 外すとき
 
-- 自分の PC（Mac・Linux）：次の4つのリンクを消します。リンクを消すだけなので、`~/dot-claude` の中身は消えません。
+- 自分の PC（Mac・Linux）：次のリンクを消します（調べ役を入れた人は `rm ~/.claude/agents/Explore.md` も）。リンクを消すだけなので、`~/dot-claude` の中身は消えません。
 
   ```bash
   rm ~/.claude/skills/comprehension-review
   rm ~/.claude/skills/domain-map
   rm ~/.claude/skills/handover
+  rm ~/.claude/agents/implementer.md
   rm ~/.claude/CLAUDE.md
   ```
 
   既にあった `CLAUDE.md` に `@~/dot-claude/CLAUDE.md` の1行を足した人は、`rm ~/.claude/CLAUDE.md` はせず、その1行だけを消してください。
-- Windows：コピーした `skills\comprehension-review`・`skills\domain-map`・`skills\handover` のフォルダと、`CLAUDE.md` に貼り足した部分を消します。
+- Windows：コピーした `skills\comprehension-review`・`skills\domain-map`・`skills\handover` のフォルダ、`agents\implementer.md`（と `agents\Explore.md`）、`CLAUDE.md` に貼り足した部分を消します。
 - Cloud：自分の環境の Setup script から、貼った中身を消します。

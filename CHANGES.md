@@ -4,6 +4,24 @@
 
 モデルの弱さを補うために足した決まりには、項目の頭に〔補い〕を付けます。新しいモデルが出たら、`grep 補い CHANGES.md` で拾い、今も要るかを見直します。
 
+## 2026-12-16
+
+### 追加
+- 実装役のサブエージェント `agents/implementer.md` を足した。計画に OK が出た実装を Sonnet（effort medium）で行い、「変えたファイル／テスト／未解決」の3行だけを返す。相談と計画はメインのモデルのまま続けられ、ファイルの読み込みやテストの往復を Sonnet に回して使用量を抑える
+- サブエージェントはユーザーに質問できないので、implementer は OK を待たず、計画外のファイル・設計判断・依存や認証・課金・スキーマ・デプロイ設定の変更に当たったら手を付けずに「未解決」に書く
+- CLAUDE.md に「実装を任せるとき」を足した。OK が出た実装は implementer に任せ、呼ぶときに model を渡さない（渡すと定義の Sonnet より優先されるため）。数行の修正は自分で直す。動いている間は同じファイルを編集せず、戻ったら3行と `git diff --stat` だけを見る
+- 任意で、組み込みの調べ役を Haiku で上書きする `agents/Explore.md` を足した。組み込み版と同じく、CLAUDE.md を読まず、ファイルを編集しない形にしてある
+
+### 入れ方
+サブエージェントのフォルダが増えたので、`git pull` や `REF` の書き換えだけでは入りません。
+
+- Mac・Linux：`mkdir -p ~/.claude/agents && ln -s ~/dot-claude/agents/implementer.md ~/.claude/agents/implementer.md`（調べ役も入れるなら `ln -s ~/dot-claude/agents/Explore.md ~/.claude/agents/Explore.md`）
+- Windows：`agents\implementer.md`（と任意で `agents\Explore.md`）を `%USERPROFILE%\.claude\agents\` にコピーし、`CLAUDE.md` もコピーし直す
+- Cloud：`setup/cloud-setup.sh` の新しい中身を Setup script に貼り直し、`REPO` と `REF` を書き換える
+- 会社のアカウントでは、管理者の設定で Sonnet にならないことがあります。入れた後に `/tasks` で確かめてください（[docs/install.md の「実装役のサブエージェント」](docs/install.md#実装役のサブエージェント)）
+
+入れ直すファイル：CLAUDE.md、agents/implementer.md（新規）、agents/Explore.md（新規・任意）、setup/cloud-setup.sh
+
 ## 2026-12-15
 
 ### 追加
