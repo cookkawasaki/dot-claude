@@ -8,7 +8,7 @@ REPO=cookkawasaki/dot-claude
 REF=ここにコミットのSHA
 BASE="https://raw.githubusercontent.com/$REPO/$REF"
 
-mkdir -p ~/.claude/skills/comprehension-review ~/.claude/skills/domain-map ~/.claude/skills/handover ~/.claude/agents
+mkdir -p ~/.claude/skills/comprehension-review ~/.claude/skills/domain-map ~/.claude/skills/handover ~/.claude/skills/request-map ~/.claude/agents
 curl -fsSL "$BASE/CLAUDE.md" -o ~/.claude/CLAUDE.md \
   || echo "dot-claude: CLAUDE.md を取得できませんでした。REPO と REF を確認してください"
 curl -fsSL "$BASE/skills/comprehension-review/SKILL.md" \
@@ -20,6 +20,9 @@ curl -fsSL "$BASE/skills/domain-map/SKILL.md" \
 curl -fsSL "$BASE/skills/handover/SKILL.md" \
   -o ~/.claude/skills/handover/SKILL.md \
   || echo "dot-claude: handover の SKILL.md を取得できませんでした。REPO と REF を確認してください"
+curl -fsSL "$BASE/skills/request-map/SKILL.md" \
+  -o ~/.claude/skills/request-map/SKILL.md \
+  || echo "dot-claude: request-map の SKILL.md を取得できませんでした。REPO と REF を確認してください"
 curl -fsSL "$BASE/agents/implementer.md" -o ~/.claude/agents/implementer.md \
   || echo "dot-claude: agents/implementer.md を取得できませんでした。REPO と REF を確認してください"
 exit 0
