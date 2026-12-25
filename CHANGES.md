@@ -4,6 +4,20 @@
 
 モデルの弱さを補うために足した決まりには、項目の頭に〔補い〕を付けます。新しいモデルが出たら、`grep 補い CHANGES.md` で拾い、今も要るかを見直します。
 
+## 2026-12-26（2）
+
+### 追加
+- 要望を広げるスキル（request-map）を足した。「お客さんに〇〇が欲しいと言われた」と打つと、「つまり何のため？」で目的に戻し、別の案、抜けていそうな所、相手に聞く質問を返す。型を覚えるため、返事の1行目はいつも合言葉にする
+
+### 入れ方
+スキルが増えたので、`git pull` や `REF` の書き換えだけでは入りません。
+
+- Mac・Linux：`ln -s ~/dot-claude/skills/request-map ~/.claude/skills/request-map`
+- Windows：`skills\request-map` フォルダを `%USERPROFILE%\.claude\skills\` の下にコピー
+- Cloud：`setup/cloud-setup.sh` の新しい中身を Setup script に貼り直し、`REPO` と `REF` を書き換える
+
+入れ直すファイル：skills/request-map/SKILL.md（新規）、setup/cloud-setup.sh
+
 ## 2026-12-26
 
 ### 追加

@@ -59,6 +59,7 @@ cookkawasaki/dot-claude   ← 元のリポジトリ
    ln -s ~/dot-claude/skills/comprehension-review ~/.claude/skills/comprehension-review
    ln -s ~/dot-claude/skills/domain-map ~/.claude/skills/domain-map
    ln -s ~/dot-claude/skills/handover ~/.claude/skills/handover
+   ln -s ~/dot-claude/skills/request-map ~/.claude/skills/request-map
    mkdir -p ~/.claude/agents
    ln -s ~/dot-claude/agents/implementer.md ~/.claude/agents/implementer.md
    ```
@@ -82,7 +83,7 @@ cookkawasaki/dot-claude   ← 元のリポジトリ
 
 1. `git clone https://github.com/<あなたのユーザー名>/dot-claude` で、好きな場所に取ってきます
 2. `CLAUDE.md` を `%USERPROFILE%\.claude\CLAUDE.md` にコピーします。既にある場合は上書きせず、中身を末尾に貼り足します
-3. `skills\comprehension-review`、`skills\domain-map`、`skills\handover` の3つのフォルダを `%USERPROFILE%\.claude\skills\` の下にコピーします
+3. `skills\comprehension-review`、`skills\domain-map`、`skills\handover`、`skills\request-map` の4つのフォルダを `%USERPROFILE%\.claude\skills\` の下にコピーします
 4. `agents\implementer.md` を `%USERPROFILE%\.claude\agents\` の下にコピーします（`agents` フォルダが無ければ作る）
 
 ### 実装役のサブエージェント
@@ -126,6 +127,7 @@ cookkawasaki/dot-claude   ← 元のリポジトリ
 3. 作業中のリポジトリで「この機能の業務の流れを解説して」と頼みます。解説する機能の候補か、記事の見出し（背景・登場人物・流れ…）が出れば、業務理解スキルも入っています。出ない場合は、`~/.claude/skills/domain-map/SKILL.md` があるか確かめてください
 4. 「/handover」と打ちます。引き継ぎを書く場所（`~/notes/...` か作業フォルダの README.md）と再開用の一文が出れば、引き継ぎのスキルも入っています。出ない場合は、`~/.claude/skills/handover/SKILL.md` があるか確かめてください
 5. 小さな実装の計画に OK を出した後、`/tasks` を開きます。implementer が Sonnet で動いていれば、実装役も入っています。出ない場合は、`~/.claude/agents/implementer.md` があるか確かめてください
+6. 「お客さんに、一覧を CSV で出したいと言われた」と打ちます。返事の1行目に「つまり、何のためですか？」が出れば、要望を広げるスキルも入っています。出ない場合は、`~/.claude/skills/request-map/SKILL.md` があるか確かめてください
 
 ### 更新するとき
 
@@ -162,10 +164,11 @@ Sync fork を押した後、`REF` を新しいコミットの SHA に書き換�
   rm ~/.claude/skills/comprehension-review
   rm ~/.claude/skills/domain-map
   rm ~/.claude/skills/handover
+  rm ~/.claude/skills/request-map
   rm ~/.claude/agents/implementer.md
   rm ~/.claude/CLAUDE.md
   ```
 
   既にあった `CLAUDE.md` に `@~/dot-claude/CLAUDE.md` の1行を足した人は、`rm ~/.claude/CLAUDE.md` はせず、その1行だけを消してください。
-- Windows：コピーした `skills\comprehension-review`・`skills\domain-map`・`skills\handover` のフォルダ、`agents\implementer.md`（と `agents\Explore.md`）、`CLAUDE.md` に貼り足した部分を消します。
+- Windows：コピーした `skills\comprehension-review`・`skills\domain-map`・`skills\handover`・`skills\request-map` のフォルダ、`agents\implementer.md`（と `agents\Explore.md`）、`CLAUDE.md` に貼り足した部分を消します。
 - Cloud：自分の環境の Setup script から、貼った中身を消します。
