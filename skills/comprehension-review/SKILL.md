@@ -11,7 +11,7 @@ effort: medium
 ## 1. 差分を取る
 
 1. 何を見るかを決める。
-   - PR の番号か URL を渡されたら：`gh pr view <番号> --json headRefName,baseRefName` で両方のブランチを取る。gh が使えなければ `git fetch origin pull/<番号>/head:pr-<番号>` で取り、変更のあるブランチを `pr-<番号>` とする。
+   - PR の番号か URL を渡されたら：`git fetch origin +pull/<番号>/head:pr-<番号>` で取り、変更のあるブランチを `pr-<番号>` とする（fork からの PR も取れる）。取り込む先は `gh pr view <番号> --json baseRefName` で調べる。gh が使えなければ既定のブランチとする。
    - ブランチ名を渡されたら、それを使う。
    - 何も無ければ、今のブランチ（`git branch --show-current`、空なら `git rev-parse --short HEAD`）。
    - 取り込む先は、言われなければ既定のブランチ（`git symbolic-ref --short refs/remotes/origin/HEAD` から `origin/` を除いたもの。取れなければ main）。

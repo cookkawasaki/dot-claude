@@ -96,7 +96,7 @@ cookkawasaki/dot-claude   ← 元のリポジトリ
 
 ### 調べ役を Haiku にする（任意）
 
-組み込みの調べ役（Explore）は、サブスクリプションでは Opus で動きます。`agents/Explore.md` を置くと、同じ名前で上書きして Haiku で動かせます。ファイルを探す・読む調べものが安くなる代わりに、込み入った調査では質が落ちることがあります（そのときはメインの Claude が Sonnet を指定して呼ぶよう、CLAUDE.md に書いてあります）。
+組み込みの調べ役（Explore）は、メインの会話と同じモデルで動きます（サブスクリプションでメインが Fable のときは Opus）。`agents/Explore.md` を置くと、同じ名前で上書きして Haiku で動かせます。ファイルを探す・読む調べものが安くなる代わりに、込み入った調査では質が落ちることがあります（そのときはメインの Claude が Sonnet を指定して呼ぶよう、CLAUDE.md に書いてあります）。
 
 - Mac・Linux：`ln -s ~/dot-claude/agents/Explore.md ~/.claude/agents/Explore.md`
 - Windows：`agents\Explore.md` を `%USERPROFILE%\.claude\agents\` の下にコピーします
@@ -122,7 +122,7 @@ cookkawasaki/dot-claude   ← 元のリポジトリ
 
 ### 入ったかの確認
 
-1. Claude Code で新しいセッションを始め、`/context` と入力します（そのセッションが読み込んだファイルの一覧が出ます）。Memory files の欄に `~/.claude/CLAUDE.md` が出ていれば、ルールは入っています。出ない場合は、`~/.claude/CLAUDE.md` が本当にあるか確かめてください
+1. Claude Code で新しいセッションを始め、`/context all` と入力します（そのセッションが読み込んだファイルの一覧が出ます）。Memory files の欄に `~/.claude/CLAUDE.md` が出ていれば、ルールは入っています。出ない場合は、`~/.claude/CLAUDE.md` が本当にあるか確かめてください
 2. 「理解度レビューをして」と頼みます。「レビュー対象」で始まる選択式の問いか、「問いにできる挙動の変更なし」の1行が出れば、試験官スキルも入っています。どちらでもない返事の場合は、`~/.claude/skills/comprehension-review/SKILL.md` があるか確かめてください
 3. 作業中のリポジトリで「この機能の業務の流れを解説して」と頼みます。解説する機能の候補か、記事の見出し（背景・登場人物・流れ…）が出れば、業務理解スキルも入っています。出ない場合は、`~/.claude/skills/domain-map/SKILL.md` があるか確かめてください
 4. 「/handover」と打ちます。引き継ぎを書く場所（`~/notes/...` か作業フォルダの README.md）と再開用の一文が出れば、引き継ぎのスキルも入っています。出ない場合は、`~/.claude/skills/handover/SKILL.md` があるか確かめてください
@@ -145,7 +145,7 @@ Cloud のセッションは毎回まっさらなサーバーで始まり、自�
    - SHA は、コミット1つ1つに付く40文字の ID です。ブランチ名と違って、指す中身が後から変わりません。AI への指示を固定しておくために使います
    - 取り方：GitHub で自分のコピーを開き、ファイル一覧の右上にある「〇 Commits」を押す → 一番上のコミットの右にあるコピーボタンを押す（短い7文字版ではなく、40文字すべてを貼る）
    - 手元に clone があれば `git rev-parse HEAD` でも取れます
-4. 新しいセッションで `/context` と入力し、Memory files に `/root/.claude/CLAUDE.md` が出ていれば完了（Cloud では `~` が `/root` を指す）
+4. 新しいセッションで `/context all` と入力し、Memory files に `/root/.claude/CLAUDE.md` が出ていれば完了（Cloud では `~` が `/root` を指す）
    - 出ていない場合は、`REF` か `REPO` の打ち間違いを疑う
 
 注意：この環境を組織に共有しないでください。共有すると全員のセッションに効きます。
