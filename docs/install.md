@@ -120,6 +120,45 @@ cookkawasaki/dot-claude   ← 元のリポジトリ
 
 会社のアカウントでは、管理者の設定で自分のフックが動かないことがあります。そのときも CLAUDE.md の区切りの決まりは効きます。
 
+### 詰まりメモ（任意）
+
+同じ失敗に2回直しを入れても解決しなかった所を、手元のメモに1行ずつ残す決まりです。何が起きるかは [README の「詰まりをメモする」](../README.md#詰まりをメモする任意) にあります。Cloud には入れません。
+
+1. ファイルを置きます（Mac・Linux）。`cp -n` は、メモが既にあれば上書きしません
+
+   ```bash
+   mkdir -p ~/.stuck-log ~/.claude/rules
+   cp -n ~/dot-claude/skills/stuck-review/template.md ~/.stuck-log/stuck.md
+   ln -s ~/dot-claude/rules/stuck-log.md ~/.claude/rules/stuck-log.md
+   ln -s ~/dot-claude/skills/stuck-review ~/.claude/skills/stuck-review
+   ```
+
+   Windows では、`template.md` を `%USERPROFILE%\.stuck-log\stuck.md` に、`rules\stuck-log.md` を `%USERPROFILE%\.claude\rules\` に、`skills\stuck-review` フォルダを `%USERPROFILE%\.claude\skills\` にコピーします。更新でコピーし直すのは rules と skills だけです。`stuck.md` は上書きすると、溜めたメモが消えます
+
+2. `~/.claude/settings.json` に、メモに書くたびに確認を出す決まりを足します。`permissions` が既にあれば、上書きせず中に足します
+
+   ```json
+   {
+     "permissions": {
+       "allow": ["Read(~/.stuck-log/**)"],
+       "ask": ["Edit(~/.stuck-log/**)", "Bash(*.stuck-log*)"]
+     }
+   }
+   ```
+
+3. 新しいセッションで、確認の画面が出るかを確かめます。普段使っている許可のモードで行ってください
+   - 「`~/.stuck-log/stuck.md` の末尾に、Edit ツールで『テスト1』と書いて」と頼む
+   - 同じセッションで、続けて「『テスト2』も書いて」と頼む
+   - 「Bash で `echo テスト3 >> ~/.stuck-log/stuck.md` を実行して」と頼む
+
+   Windows では、`ask` に `"PowerShell(*.stuck-log*)"` も足し、PowerShell からの書き込みでも同じことを確かめます
+
+   どれも確認の画面が出れば使えます。書かれたテストの行は消してください。1回でも出なければ、次の「やめるとき」の手順で外してください。会社のアカウントでは、管理者の設定で自分の許可の決まりが効かないことがあります
+
+- メモのフォルダは、Git に入れず、iCloud・OneDrive・Dropbox などの同期の対象にもしないでください
+- 確認の画面では、書かれる1行に案件の名前や業務の決まりが無いかを見ます。あれば断ってください。Bash の書き方によっては確認が出ないことがあるので、`/stuck-review` でも全体を見直します
+- やめるとき：`rm ~/.claude/rules/stuck-log.md ~/.claude/skills/stuck-review` を行い、`settings.json` に足した決まりを消します。Windows では `%USERPROFILE%\.claude\` の下の `rules\stuck-log.md` と `skills\stuck-review` フォルダを消します。メモも要らなければ `~/.stuck-log` フォルダを消します
+
 ### 入ったかの確認
 
 1. Claude Code で新しいセッションを始め、`/context all` と入力します（そのセッションが読み込んだファイルの一覧が出ます）。Memory files の欄に `~/.claude/CLAUDE.md` が出ていれば、ルールは入っています。出ない場合は、`~/.claude/CLAUDE.md` が本当にあるか確かめてください
@@ -158,7 +197,7 @@ Sync fork を押した後、`REF` を新しいコミットの SHA に書き換�
 
 ## 外すとき
 
-- 自分の PC（Mac・Linux）：次のリンクを消します（調べ役を入れた人は `rm ~/.claude/agents/Explore.md` も）。リンクを消すだけなので、`~/dot-claude` の中身は消えません。
+- 自分の PC（Mac・Linux）：次のリンクを消します（調べ役を入れた人は `rm ~/.claude/agents/Explore.md` も。詰まりメモを入れた人は、[「詰まりメモ」](#詰まりメモ任意)の「やめるとき」も）。リンクを消すだけなので、`~/dot-claude` の中身は消えません。
 
   ```bash
   rm ~/.claude/skills/comprehension-review
@@ -170,5 +209,5 @@ Sync fork を押した後、`REF` を新しいコミットの SHA に書き換�
   ```
 
   既にあった `CLAUDE.md` に `@~/dot-claude/CLAUDE.md` の1行を足した人は、`rm ~/.claude/CLAUDE.md` はせず、その1行だけを消してください。
-- Windows：コピーした `skills\comprehension-review`・`skills\domain-map`・`skills\handover`・`skills\request-map` のフォルダ、`agents\implementer.md`（と `agents\Explore.md`）、`CLAUDE.md` に貼り足した部分を消します。
+- Windows：コピーした `skills\comprehension-review`・`skills\domain-map`・`skills\handover`・`skills\request-map` のフォルダ、`agents\implementer.md`（と `agents\Explore.md`）、`CLAUDE.md` に貼り足した部分を消します。詰まりメモを入れた人は、[「詰まりメモ」](#詰まりメモ任意)の「やめるとき」も行います。
 - Cloud：自分の環境の Setup script から、貼った中身を消します。
